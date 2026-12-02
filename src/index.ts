@@ -3695,6 +3695,32 @@ export interface SubscriptionTopic {
 }
 
 /**
+ * A group of subscription topics shown as one collapsible row with a parent switch.
+ * A stack has no permit of its own; the parent switch sets each child topic.
+ */
+export interface SubscriptionStack {
+  /**
+   * The code of the Subscription Stack
+   */
+  code: string
+
+  /**
+   * The name of the Subscription Stack, already resolved to the config language
+   */
+  name: string
+
+  /**
+   * The description of the Subscription Stack, already resolved to the config language
+   */
+  description?: string
+
+  /**
+   * Codes of the child topics, limited to topics in this configuration's `topics`
+   */
+  topicCodes: string[]
+}
+
+/**
  * Scopes double opt-in to one contact method and jurisdictions; it applies only to that method.
  */
 export interface SubscriptionTopicDoubleOptInRule {
@@ -3933,6 +3959,10 @@ export interface SubscriptionConfiguration {
   contactMethods: { [key: string]: ContactMethod }
   controls: SubscriptionControl[]
   topics: SubscriptionTopic[]
+  /**
+   * Stacks grouping the topics above. Absent when the property has no stacks.
+   */
+  stacks?: SubscriptionStack[]
   associatedTopics?: { [key: string]: SubscriptionTopic }
   associatedControls?: { [key: string]: SubscriptionControl }
   accessLinks?: { enabled: boolean }
@@ -4690,10 +4720,19 @@ export interface LayoutThemeConfig {
   channelArrangement?: string
 }
 
+/**
+ * Whether subscription stacks start expanded or collapsed in the preference center
+ */
+export enum SubscriptionStackDefaultState {
+  Expanded = 'expanded',
+  Collapsed = 'collapsed',
+}
+
 export interface SubscriptionsTabListThemeConfig {
   layout?: LayoutThemeConfig
   switchButton?: SwitchButtonsThemeConfig
   checkbox?: CheckboxesThemeConfig
+  stackDefaultState?: SubscriptionStackDefaultState
 }
 
 /**
