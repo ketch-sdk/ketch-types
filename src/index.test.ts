@@ -22,7 +22,11 @@ import {
   SetSubscriptionsRequest,
   StaticContentConfig,
   SubscriptionAccessTokenErrorReason,
+  SubscriptionConfiguration,
   SubscriptionSource,
+  SubscriptionsTabListExperienceLayoutConfig,
+  SubscriptionsTabListThemeConfig,
+  SubscriptionStackDefaultState,
   SubscriptionTopicDoubleOptInRule,
   Translations,
   TriggerName,
@@ -153,6 +157,48 @@ describe('index', () => {
       expect(vendor.legIntPurposes?.find(p => p.hasOverride)?.overrideType).toBe(1)
       expect(withoutLegIntPurposes.legIntPurposes).toBeUndefined()
       expect(missingId.legIntPurposes).toHaveLength(1)
+    })
+  })
+
+  describe('subscription stacks', () => {
+    it('types stacks on the subscription configuration and the default state on the theme', () => {
+      const base: Omit<SubscriptionConfiguration, 'stacks'> = {
+        language: 'en',
+        organization: { code: 'org' },
+        property: { code: 'site' },
+        identities: {},
+        contactMethods: {},
+        controls: [],
+        topics: [],
+      }
+      const withStacks: SubscriptionConfiguration = {
+        ...base,
+        stacks: [
+          { code: 'news', name: 'News', description: 'All news', topicCodes: ['daily', 'weekly'] },
+          { code: 'alerts', name: 'Alerts', topicCodes: ['breaking'] },
+        ],
+      }
+      const withoutStacks: SubscriptionConfiguration = { ...base }
+      const theme: SubscriptionsTabListThemeConfig = { stackDefaultState: SubscriptionStackDefaultState.Collapsed }
+
+      // @ts-expect-error a stack needs its topic codes
+      const missingTopicCodes: SubscriptionConfiguration = { ...base, stacks: [{ code: 'x', name: 'X' }] }
+
+      expect(withStacks.stacks?.flatMap(stack => stack.topicCodes)).toEqual(['daily', 'weekly', 'breaking'])
+      expect(withoutStacks.stacks ?? []).toEqual([])
+      expect(theme.stackDefaultState).toBe('collapsed')
+      expect(missingTopicCodes.stacks).toHaveLength(1)
+    })
+
+    it('types the stack switch buttons on the subscriptions list layout', () => {
+      const list: SubscriptionsTabListExperienceLayoutConfig = {
+        items: [],
+        stackSwitchButtons: { visible: true, labelVisible: false, useDefaultText: true },
+      }
+
+      expect(list.stackSwitchButtons?.visible).toBe(true)
+      expect(list.stackSwitchButtons?.labelVisible).toBe(false)
+      expect(list.stackSwitchButtons?.useDefaultText).toBe(true)
     })
   })
 
