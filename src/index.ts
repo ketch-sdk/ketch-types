@@ -5677,6 +5677,8 @@ export interface SubscriptionListItem {
 export interface SubscriptionsTabListExperienceLayoutConfig {
   items: SubscriptionListItem[]
   switchButtons?: SwitchButtonsExperienceLayoutConfig
+  /** Parent switch on each subscription stack header; turning it on or off sets every child topic. */
+  stackSwitchButtons?: SwitchButtonsExperienceLayoutConfig
 }
 
 /**

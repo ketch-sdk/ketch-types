@@ -24,6 +24,7 @@ import {
   SubscriptionAccessTokenErrorReason,
   SubscriptionConfiguration,
   SubscriptionSource,
+  SubscriptionsTabListExperienceLayoutConfig,
   SubscriptionsTabListThemeConfig,
   SubscriptionStackDefaultState,
   SubscriptionTopicDoubleOptInRule,
@@ -187,6 +188,16 @@ describe('index', () => {
       expect(withoutStacks.stacks ?? []).toEqual([])
       expect(theme.stackDefaultState).toBe('collapsed')
       expect(missingTopicCodes.stacks).toHaveLength(1)
+    })
+
+    it('types the stack switch buttons on the subscriptions list layout', () => {
+      const list: SubscriptionsTabListExperienceLayoutConfig = {
+        items: [],
+        stackSwitchButtons: { visible: true, useDefaultText: false },
+      }
+
+      expect(list.stackSwitchButtons?.visible).toBe(true)
+      expect(list.stackSwitchButtons?.useDefaultText).toBe(false)
     })
   })
 
