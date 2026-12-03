@@ -193,11 +193,12 @@ describe('index', () => {
     it('types the stack switch buttons on the subscriptions list layout', () => {
       const list: SubscriptionsTabListExperienceLayoutConfig = {
         items: [],
-        stackSwitchButtons: { visible: true, useDefaultText: false },
+        stackSwitchButtons: { visible: true, labelVisible: false, useDefaultText: true },
       }
 
       expect(list.stackSwitchButtons?.visible).toBe(true)
-      expect(list.stackSwitchButtons?.useDefaultText).toBe(false)
+      expect(list.stackSwitchButtons?.labelVisible).toBe(false)
+      expect(list.stackSwitchButtons?.useDefaultText).toBe(true)
     })
   })
 

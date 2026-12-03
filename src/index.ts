@@ -5678,7 +5678,15 @@ export interface SubscriptionsTabListExperienceLayoutConfig {
   items: SubscriptionListItem[]
   switchButtons?: SwitchButtonsExperienceLayoutConfig
   /** Parent switch on each subscription stack header; turning it on or off sets every child topic. */
-  stackSwitchButtons?: SwitchButtonsExperienceLayoutConfig
+  stackSwitchButtons?: SubscriptionStackSwitchButtonsExperienceLayoutConfig
+}
+
+export interface SubscriptionStackSwitchButtonsExperienceLayoutConfig {
+  /** Show the parent switch. Shown when unset. */
+  visible?: boolean
+  /** Show the On/Off label next to the parent switch. */
+  labelVisible?: boolean
+  useDefaultText?: boolean
 }
 
 /**
