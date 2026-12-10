@@ -1029,6 +1029,36 @@ export interface TranscendPluginOptions extends PluginOptions {
   }
 }
 
+/**
+ * CookiebotImpliedConsent
+ *
+ * How the Cookiebot Consent Migrator treats consent Cookiebot did not collect
+ * from an explicit choice, meaning a `method` of `implied` or no `method` at all.
+ */
+export enum CookiebotImpliedConsent {
+  // Migrate an implied refusal but never an implied grant.
+  RefusalsOnly = 'refusalsOnly',
+  // Migrate nothing unless Cookiebot recorded an explicit choice.
+  Never = 'never',
+  // Migrate implied grants and refusals alike.
+  Always = 'always',
+}
+
+/**
+ * CookiebotPluginOptions
+ *
+ * Configuration for the Cookiebot Consent Migrator plugin. Reads consent from
+ * Cookiebot's `CookieConsent` cookie and migrates it into Ketch.
+ */
+export interface CookiebotPluginOptions extends PluginOptions {
+  config?: {
+    // Cookie name written by Cookiebot. Defaults to `CookieConsent` when absent.
+    cookieName?: string
+    // Defaults to `CookiebotImpliedConsent.RefusalsOnly` when absent.
+    impliedConsent?: CookiebotImpliedConsent
+  }
+}
+
 /*
  * CanonicalPurpose
  */
@@ -2961,6 +2991,7 @@ export enum ConsentSource {
   OneTrustMigrator = 'plugins.onetrust',
   SourcepointMigrator = 'plugins.sourcepoint',
   TranscendMigrator = 'plugins.transcend',
+  CookiebotMigrator = 'plugins.cookiebot',
 
   // Experience actions
   BannerSaveCurrentState = 'banner.saveCurrentState',
