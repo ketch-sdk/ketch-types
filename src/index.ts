@@ -1029,6 +1029,19 @@ export interface TranscendPluginOptions extends PluginOptions {
   }
 }
 
+/**
+ * CookiebotPluginOptions
+ *
+ * Configuration for the Cookiebot Consent Migrator plugin. Reads consent from
+ * Cookiebot's `CookieConsent` cookie and migrates it into Ketch.
+ */
+export interface CookiebotPluginOptions extends PluginOptions {
+  config?: {
+    // Cookie name written by Cookiebot. Defaults to `CookieConsent` when absent.
+    cookieName?: string
+  }
+}
+
 /*
  * CanonicalPurpose
  */
@@ -2961,6 +2974,7 @@ export enum ConsentSource {
   OneTrustMigrator = 'plugins.onetrust',
   SourcepointMigrator = 'plugins.sourcepoint',
   TranscendMigrator = 'plugins.transcend',
+  CookiebotMigrator = 'plugins.cookiebot',
 
   // Experience actions
   BannerSaveCurrentState = 'banner.saveCurrentState',
