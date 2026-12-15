@@ -7453,6 +7453,8 @@ export interface ProfileSubscriptionSection {
 export interface ProfileMetadataSection {
   currentDate?: number
   isAuthenticated?: boolean
+  isGpcEnabled?: boolean
+  isAttActive?: boolean
 }
 
 export interface ProfilePageSection {
